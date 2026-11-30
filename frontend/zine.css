@@ -1,0 +1,371 @@
+:root {
+    --papel-zine: #faf7f0;
+    --superficie-zine: #ffffff;
+    --tinta-zine: #141413;
+    --tinta-suave-zine: #44403c;
+    --acento-zine: #e11d48;
+    --acento-secundario-zine: #f59e0b;
+    --linea-zine: #141413;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    color: var(--tinta-zine);
+    background-color: var(--papel-zine);
+    background-image: linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+    background-size: 28px 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.barra-superior-zine {
+    width: 100%;
+    max-width: 920px;
+    margin-bottom: 1.5rem;
+}
+
+.boton-volver-zine {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--tinta-zine);
+    background-color: var(--superficie-zine);
+    border: 2px solid var(--linea-zine);
+    padding: 0.6rem 1.25rem;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: 4px 4px 0px var(--linea-zine);
+    transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.boton-volver-zine:hover {
+    background-color: var(--acento-zine);
+    color: #ffffff;
+    transform: translate(-1px, -1px);
+}
+
+.boton-volver-zine:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--linea-zine);
+}
+
+.pliego-zine {
+    width: 100%;
+    max-width: 920px;
+    background-color: var(--superficie-zine);
+    border: 3px solid var(--linea-zine);
+    box-shadow: 8px 8px 0px var(--linea-zine);
+    padding: 2.5rem;
+}
+
+.cintillo-edicion-zine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-top: 2px solid var(--linea-zine);
+    border-bottom: 2px solid var(--linea-zine);
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--papel-zine);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.sello-acento-zine {
+    background-color: var(--acento-zine);
+    color: #ffffff;
+    padding: 0.15rem 0.55rem;
+    transition: background-color 0.2s ease;
+}
+
+.titulo-zine {
+    margin: 0 0 0.85rem 0;
+    font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.subrayado-acento-zine {
+    color: var(--acento-zine);
+    transition: color 0.2s ease;
+}
+
+.descripcion-zine {
+    margin: 0 0 2rem 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--tinta-suave-zine);
+    border-left: 4px solid var(--acento-zine);
+    padding-left: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.rejilla-componentes-zine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.columna-articulo-zine {
+    background-color: var(--papel-zine);
+    border: 2px solid var(--linea-zine);
+    padding: 1.5rem;
+    position: relative;
+}
+
+.etiqueta-columna-zine {
+    display: inline-block;
+    background-color: var(--tinta-zine);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.55rem;
+    margin-bottom: 0.75rem;
+}
+
+.columna-articulo-zine h2 {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.columna-articulo-zine p {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--tinta-suave-zine);
+}
+
+.formulario-zine {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.entrada-zine {
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--tinta-zine);
+    background-color: var(--superficie-zine);
+    border: 2px solid var(--linea-zine);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entrada-zine:focus {
+    border-color: var(--acento-zine);
+    box-shadow: 4px 4px 0px var(--acento-zine);
+}
+
+.boton-zine,
+.boton-tinta-zine {
+    background-color: var(--acento-zine);
+    color: #ffffff;
+    border: 2px solid var(--linea-zine);
+    padding: 0.85rem 1.5rem;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px var(--linea-zine);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.boton-zine:hover,
+.boton-tinta-zine:hover {
+    transform: translate(-1px, -1px);
+}
+
+.boton-zine:active,
+.boton-tinta-zine:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--linea-zine);
+}
+
+.boton-tinta-zine.secundario {
+    background-color: var(--superficie-zine);
+    color: var(--tinta-zine);
+}
+
+.seccion-iconos-zine {
+    border-top: 2px solid var(--linea-zine);
+    padding-top: 1.75rem;
+}
+
+.seccion-iconos-zine h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.galeria-iconos-zine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 1rem;
+}
+
+.ficha-icono-zine {
+    background-color: var(--papel-zine);
+    border: 2px solid var(--linea-zine);
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ficha-icono-zine:hover {
+    background-color: var(--acento-zine);
+    color: #ffffff;
+}
+
+.ficha-icono-zine svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+/* Sección guía inferior e interactiva */
+.guia-diferenciacion-zine {
+    margin-top: 2.25rem;
+    border-top: 2px solid var(--linea-zine);
+    padding-top: 1.75rem;
+}
+
+.guia-encabezado-zine {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.guia-encabezado-zine h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.pista-lectura-zine {
+    background-color: var(--acento-secundario-zine);
+    color: var(--tinta-zine);
+    border: 2px solid var(--linea-zine);
+    padding: 0.22rem 0.7rem;
+    font-size: 0.76rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.rejilla-guia-zine {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-rasgo-zine {
+    background-color: var(--papel-zine);
+    border: 2px solid var(--linea-zine);
+    padding: 1.3rem 1.45rem;
+}
+
+.tarjeta-rasgo-zine h3 {
+    margin: 0 0 0.8rem 0;
+    font-size: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--linea-zine);
+}
+
+.lista-puntos-zine {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+}
+
+.lista-puntos-zine li {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.48;
+    color: var(--tinta-suave-zine);
+}
+
+.etiqueta-comparativa-zine {
+    display: inline-block;
+    background-color: var(--superficie-zine);
+    color: var(--tinta-zine);
+    border: 1.5px solid var(--linea-zine);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    padding: 0.08rem 0.45rem;
+    margin-right: 0.35rem;
+}
+
+.etiqueta-comparativa-zine.acento {
+    background-color: var(--acento-zine);
+    color: #ffffff;
+}
+
+.banco-pruebas-zine {
+    margin-top: 1.5rem;
+    background-color: var(--papel-zine);
+    border: 2px solid var(--linea-zine);
+    padding: 1.3rem 1.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.controles-zine {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}

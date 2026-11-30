@@ -1,0 +1,373 @@
+:root {
+    --fondo-boucle: #fff8ee;
+    --superficie-boucle: #fffdf9;
+    --lana-durazno: #ffe5b4;
+    --lana-lavanda: #e9d5ff;
+    --lana-menta: #bbf7d0;
+    --lana-activa: #ffe5b4;
+    --sombra-lana-activa: rgba(160, 105, 45, 0.2);
+    --sombra-bucle-oscuro: rgba(160, 105, 45, 0.25);
+    --tinta-boucle: #3a2410;
+    --texto-suave-boucle: #654321;
+    --borde-bucle: #fff8eb;
+    --tamano-bucle: 12px 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem;
+    min-height: 100vh;
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    color: var(--tinta-boucle);
+    background-color: var(--fondo-boucle);
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.65) 2px, transparent 3px),
+        radial-gradient(circle at 75% 75%, rgba(160, 105, 45, 0.12) 2px, transparent 3px);
+    background-size: 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.barra-superior-boucle {
+    width: 100%;
+    max-width: 920px;
+    margin-bottom: 1.5rem;
+}
+
+/* Textura de rizo de lana / borreguito apretado */
+.textura-boucle {
+    background-color: var(--lana-activa);
+    border: 2px solid var(--borde-bucle);
+    background-image:
+        radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.58) 2px, transparent 3px),
+        radial-gradient(circle at 75% 75%, var(--sombra-bucle-oscuro) 2.5px, transparent 3.5px);
+    background-size: var(--tamano-bucle);
+    box-shadow:
+        0 10px 20px var(--sombra-lana-activa),
+        inset 0 4px 10px rgba(255, 255, 255, 0.72),
+        inset 0 -6px 12px var(--sombra-bucle-oscuro);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, background-size 0.2s ease;
+}
+
+.textura-boucle:hover {
+    transform: translateY(-2px);
+}
+
+.textura-boucle:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.boton-volver-boucle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--tinta-boucle);
+    background-color: var(--superficie-boucle);
+    border: 2px solid var(--borde-bucle);
+    border-radius: 26px;
+    padding: 0.65rem 1.4rem;
+    font-weight: 700;
+    box-shadow:
+        0 8px 18px rgba(160, 105, 45, 0.14),
+        inset 0 3px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(160, 105, 45, 0.12);
+    transition: transform 0.18s ease;
+}
+
+.boton-volver-boucle:hover {
+    transform: translateY(-2px);
+}
+
+.lienzo-boucle {
+    width: 100%;
+    max-width: 920px;
+    background-color: var(--superficie-boucle);
+    border: 2px solid var(--borde-bucle);
+    border-radius: 36px;
+    padding: 2.75rem;
+    box-shadow:
+        0 18px 40px rgba(160, 105, 45, 0.16),
+        inset 0 6px 14px rgba(255, 255, 255, 0.92),
+        inset 0 -8px 16px rgba(160, 105, 45, 0.1);
+}
+
+.etiqueta-boucle {
+    display: inline-block;
+    background-color: var(--lana-lavanda);
+    color: var(--tinta-boucle);
+    border: 2px solid var(--borde-bucle);
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    box-shadow:
+        0 4px 10px rgba(126, 34, 206, 0.14),
+        inset 0 2px 5px rgba(255, 255, 255, 0.75);
+}
+
+.titulo-boucle {
+    margin: 0 0 0.75rem 0;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--tinta-boucle);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.descripcion-boucle {
+    margin: 0 0 2rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--texto-suave-boucle);
+    max-width: 70ch;
+}
+
+.rejilla-componentes-boucle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.85rem;
+    margin-bottom: 2.5rem;
+}
+
+.tarjeta-boucle {
+    border-radius: 30px;
+    padding: 1.65rem;
+    color: var(--tinta-boucle);
+}
+
+.capsula-texto-boucle {
+    background-color: rgba(255, 253, 249, 0.72);
+    border-radius: 20px;
+    padding: 1rem 1.2rem;
+    box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.9);
+}
+
+.capsula-texto-boucle h2 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.capsula-texto-boucle p {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--texto-suave-boucle);
+}
+
+.formulario-boucle {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.entrada-boucle {
+    width: 100%;
+    padding: 0.95rem 1.25rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--tinta-boucle);
+    background-color: #ffffff;
+    border: 2px solid rgba(160, 105, 45, 0.25);
+    border-radius: 24px;
+    outline: none;
+    box-shadow:
+        inset 0 4px 8px rgba(160, 105, 45, 0.08),
+        0 4px 12px rgba(160, 105, 45, 0.06);
+}
+
+.entrada-boucle:focus {
+    border-color: #b45309;
+    box-shadow:
+        inset 0 4px 8px rgba(160, 105, 45, 0.08),
+        0 0 0 4px rgba(255, 229, 180, 0.65);
+}
+
+.boton-boucle,
+.boton-lana-boucle {
+    border-radius: 30px;
+    padding: 0.85rem 1.75rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--tinta-boucle);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.seccion-iconos-boucle {
+    border-top: 2px dashed rgba(160, 105, 45, 0.24);
+    padding-top: 1.75rem;
+}
+
+.seccion-iconos-boucle h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.galeria-iconos-boucle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 1rem;
+}
+
+.ficha-icono-boucle {
+    background-color: #ffffff;
+    border: 2px solid var(--borde-bucle);
+    border-radius: 24px;
+    padding: 1rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow:
+        0 8px 18px rgba(160, 105, 45, 0.1),
+        inset 0 4px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(160, 105, 45, 0.09);
+    transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.ficha-icono-boucle:hover {
+    transform: translateY(-3px);
+    background-color: var(--lana-durazno);
+}
+
+.ficha-icono-boucle svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: var(--tinta-boucle);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Sección guía inferior e interactiva */
+.guia-diferenciacion-boucle {
+    margin-top: 2.5rem;
+    border-top: 2px dashed rgba(160, 105, 45, 0.24);
+    padding-top: 1.75rem;
+}
+
+.guia-encabezado-boucle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.guia-encabezado-boucle h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.pista-lectura-boucle {
+    background-color: var(--lana-menta);
+    color: var(--tinta-boucle);
+    border: 2px solid var(--borde-bucle);
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.rejilla-guia-boucle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.tarjeta-rasgo-boucle {
+    background-color: #ffffff;
+    border: 2px solid var(--borde-bucle);
+    border-radius: 28px;
+    padding: 1.35rem 1.5rem;
+    box-shadow:
+        0 10px 22px rgba(160, 105, 45, 0.1),
+        inset 0 4px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(160, 105, 45, 0.08);
+}
+
+.tarjeta-rasgo-boucle h3 {
+    margin: 0 0 0.8rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px dashed rgba(160, 105, 45, 0.2);
+}
+
+.lista-puntos-boucle {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+}
+
+.lista-puntos-boucle li {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.48;
+    color: var(--texto-suave-boucle);
+}
+
+.etiqueta-comparativa-boucle {
+    display: inline-block;
+    background-color: var(--lana-durazno);
+    color: var(--tinta-boucle);
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.1rem 0.55rem;
+    margin-right: 0.35rem;
+}
+
+.etiqueta-comparativa-boucle.menta {
+    background-color: var(--lana-menta);
+}
+
+.banco-pruebas-boucle {
+    margin-top: 1.5rem;
+    background-color: #ffffff;
+    border: 2px solid var(--borde-bucle);
+    border-radius: 30px;
+    padding: 1.35rem 1.5rem;
+    box-shadow:
+        0 10px 24px rgba(160, 105, 45, 0.1),
+        inset 0 4px 8px rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.controles-boucle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}

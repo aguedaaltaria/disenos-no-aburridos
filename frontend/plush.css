@@ -1,0 +1,404 @@
+:root {
+  --fondo-peluche: #fff6ec;
+  --superficie-peluche: #fffaf5;
+  --felpa-rosa: #ff758f;
+  --felpa-menta: #6ee7b7;
+  --felpa-mostaza: #fcd34d;
+  --felpa-activa: #ff758f;
+  --sombra-felpa-activa: rgba(255, 117, 143, 0.35);
+  --sombra-profunda-activa: rgba(138, 28, 56, 0.25);
+  --tinta-peluche: #2b131c;
+  --texto-suave-peluche: #5c3a46;
+  --borde-luz-peluche: rgba(255, 255, 255, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  min-height: 100vh;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  color: var(--tinta-peluche);
+  background-color: var(--fondo-peluche);
+  background-image: radial-gradient(rgba(43, 19, 28, 0.06) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.barra-superior-peluche {
+  width: 100%;
+  max-width: 920px;
+  margin-bottom: 1.5rem;
+}
+
+/* Textura fibrosa reutilizable para piezas de felpa */
+.textura-fibra {
+  position: relative;
+  overflow: hidden;
+}
+
+.textura-fibra::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.26;
+  background-image:
+    radial-gradient(#ffffff 1px, transparent 1px),
+    radial-gradient(rgba(43, 19, 28, 0.45) 1px, transparent 1px);
+  background-size: 8px 8px, 12px 12px;
+  background-position: 0 0, 4px 6px;
+}
+
+.boton-volver-peluche {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--tinta-peluche);
+  background-color: var(--superficie-peluche);
+  border: 2px solid var(--borde-luz-peluche);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 700;
+  box-shadow:
+    0 8px 18px rgba(43, 19, 28, 0.12),
+    inset 0 4px 8px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 8px rgba(43, 19, 28, 0.1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.boton-volver-peluche:hover {
+  transform: translateY(-2px);
+}
+
+.boton-volver-peluche:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.lienzo-peluche {
+  width: 100%;
+  max-width: 920px;
+  background-color: var(--superficie-peluche);
+  border: 2px solid var(--borde-luz-peluche);
+  outline: 2px dashed rgba(255, 117, 143, 0.45);
+  outline-offset: -10px;
+  border-radius: 40px;
+  padding: 2.75rem;
+  box-shadow:
+    0 20px 45px rgba(43, 19, 28, 0.14),
+    inset 0 8px 16px rgba(255, 255, 255, 0.9),
+    inset 0 -10px 18px rgba(43, 19, 28, 0.08);
+}
+
+.etiqueta-peluche {
+  display: inline-block;
+  background-color: var(--felpa-mostaza);
+  color: var(--tinta-peluche);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7);
+}
+
+.titulo-peluche {
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--tinta-peluche);
+}
+
+.descripcion-peluche {
+  margin: 0 0 2rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--texto-suave-peluche);
+  max-width: 70ch;
+}
+
+.rejilla-componentes-peluche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.tarjeta-peluche {
+  background-color: var(--felpa-activa);
+  color: var(--tinta-peluche);
+  border-radius: 34px;
+  padding: 1.85rem;
+  border: 2px solid var(--borde-luz-peluche);
+  outline: 2px dashed rgba(255, 255, 255, 0.72);
+  outline-offset: -8px;
+  box-shadow:
+    0 14px 28px var(--sombra-felpa-activa),
+    inset 0 6px 12px rgba(255, 255, 255, 0.58),
+    inset 0 -8px 14px var(--sombra-profunda-activa);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.tarjeta-peluche:hover {
+  transform: translateY(-3px) scale(1.01);
+}
+
+.tarjeta-peluche h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.65rem 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.tarjeta-peluche p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.formulario-peluche {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.entrada-peluche {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--tinta-peluche);
+  background-color: #ffffff;
+  border: 2px solid rgba(43, 19, 28, 0.16);
+  border-radius: 26px;
+  outline: none;
+  box-shadow:
+    inset 0 4px 8px rgba(43, 19, 28, 0.08),
+    0 4px 12px rgba(43, 19, 28, 0.06);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.entrada-peluche:focus {
+  border-color: var(--felpa-rosa);
+  box-shadow:
+    inset 0 4px 8px rgba(43, 19, 28, 0.08),
+    0 0 0 4px rgba(255, 117, 143, 0.25);
+}
+
+.boton-peluche,
+.boton-color-peluche {
+  background-color: var(--felpa-activa);
+  color: var(--tinta-peluche);
+  border: 2px solid var(--borde-luz-peluche);
+  outline: 2px dashed rgba(255, 255, 255, 0.72);
+  outline-offset: -6px;
+  border-radius: 30px;
+  padding: 0.85rem 1.65rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow:
+    0 12px 24px var(--sombra-felpa-activa),
+    inset 0 5px 10px rgba(255, 255, 255, 0.55),
+    inset 0 -6px 12px var(--sombra-profunda-activa);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.25s ease;
+}
+
+.boton-peluche span,
+.boton-color-peluche span,
+.boton-peluche svg {
+  position: relative;
+  z-index: 1;
+}
+
+.boton-peluche:hover,
+.boton-color-peluche:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.boton-peluche:active,
+.boton-color-peluche:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.seccion-iconos-peluche {
+  border-top: 2px dashed rgba(43, 19, 28, 0.18);
+  padding-top: 1.75rem;
+}
+
+.seccion-iconos-peluche h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.galeria-iconos-peluche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1rem;
+}
+
+.ficha-icono-peluche {
+  background-color: #ffffff;
+  border: 2px solid var(--borde-luz-peluche);
+  border-radius: 24px;
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow:
+    0 8px 18px rgba(43, 19, 28, 0.08),
+    inset 0 4px 8px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(43, 19, 28, 0.08);
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.ficha-icono-peluche:hover {
+  transform: translateY(-3px) scale(1.02);
+  background-color: #fff0f3;
+}
+
+.ficha-icono-peluche svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--tinta-peluche);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sección guía inferior e interactiva */
+.guia-diferenciacion-peluche {
+  margin-top: 2.5rem;
+  border-top: 2px dashed rgba(43, 19, 28, 0.18);
+  padding-top: 1.75rem;
+}
+
+.guia-encabezado-peluche {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.guia-encabezado-peluche h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.pista-lectura-peluche {
+  background-color: var(--felpa-menta);
+  color: var(--tinta-peluche);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.rejilla-guia-peluche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-rasgo-peluche {
+  background-color: #ffffff;
+  border: 2px solid var(--borde-luz-peluche);
+  border-radius: 28px;
+  padding: 1.35rem 1.5rem;
+  box-shadow:
+    0 10px 22px rgba(43, 19, 28, 0.08),
+    inset 0 4px 8px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(43, 19, 28, 0.07);
+}
+
+.tarjeta-rasgo-peluche h3 {
+  margin: 0 0 0.8rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px dashed rgba(43, 19, 28, 0.15);
+}
+
+.lista-puntos-peluche {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.lista-puntos-peluche li {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--texto-suave-peluche);
+}
+
+.etiqueta-comparativa-peluche {
+  display: inline-block;
+  background-color: #ffe4e6;
+  color: var(--tinta-peluche);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.1rem 0.55rem;
+  margin-right: 0.35rem;
+}
+
+.etiqueta-comparativa-peluche.menta {
+  background-color: #d1fae5;
+}
+
+.banco-pruebas-peluche {
+  margin-top: 1.5rem;
+  background-color: #ffffff;
+  border: 2px solid var(--borde-luz-peluche);
+  border-radius: 30px;
+  padding: 1.35rem 1.5rem;
+  box-shadow:
+    0 10px 24px rgba(43, 19, 28, 0.08),
+    inset 0 4px 8px rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.controles-felpa-peluche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
